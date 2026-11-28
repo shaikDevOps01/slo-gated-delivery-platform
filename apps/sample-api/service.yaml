@@ -1,0 +1,22 @@
+   apiVersion: platform.example.com/v1alpha1
+   kind: Service
+   metadata:
+     name: sample-api
+     owner: platform-team # The team responsible for this service
+   spec:
+     image: nginx:1.25-alpine # We will replace this with our own built image later
+     port: 80
+     replicas: 2
+     resources:
+       requests:
+         cpu: 100m
+         memory: 128Mi
+       limits:
+         cpu: 250m
+         memory: 256Mi
+   
+   # This is the "SRE" part: The developer declares their reliability target
+   slo:
+     availability: 99.5
+     latency_p95_ms: 300
+     error_budget_policy: "standard" # standard, critical, or experimental
